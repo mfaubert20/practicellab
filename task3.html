@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let professor = prompt("Who is punishing you? (e.g., Umbridge)");
+        let lineToWrite = prompt("What line must you write?");
+        let numberOfLines = prompt("How many times must you write it?");
+        numberOfLines = parseInt(numberOfLines);
+        
+        if (!professor || !lineToWrite || isNaN(numberOfLines) || numberOfLines <= 0) {
+            console.log("Invalid input. Try again.");
+        } else {
+            console.log(`Punishment assigned by Professor ${professor}:`);
+            for (let line = 1; line <= numberOfLines; line++) {
+                console.log(`${line}: ${lineToWrite}`);
+            }
+            console.log(`-- End of punishment from Professor ${professor} --`);
+        }        
+    </script>
+</body>
+</html>

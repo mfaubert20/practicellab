@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h1>Times Tables (1–12)</h1>
+
+  <h2>First Strategy: Nested Loops</h2>
+  <div id="method1"></div>
+
+  <h2>Second Strategy: Loop Calls a Function</h2>
+  <div id="method2"></div>
+
+  <h2>Third Strategy: Function Calls Another Function</h2>
+  <div id="method3"></div>
+
+    <script>
+        // First strategy
+
+        let output1 = "";
+        for (let factor1 = 1; factor1 <= 12; factor1++) {
+        output1 += `<strong>${factor1} Times Table:</strong><br>`;
+        for (let factor2 = 1; factor2 <= 12; factor2++) {
+            output1 += `${factor1} x ${factor2} = ${factor1 * factor2}<br>`;
+        }
+        output1 += "<br>";
+        }
+        document.getElementById("method1").innerHTML = output1;
+    // Second Strategy 
+        
+        function createTable(number) {
+        let result = `<strong>${number} Times Table:</strong><br>`;
+        for (let i = 1; i <= 12; i++) {
+            result += `${number} x ${i} = ${number * i}<br>`;
+        }
+        result += "<br>";
+        return result;
+        }
+
+        let output2 = "";
+        for (let factor1 = 1; factor1 <= 12; factor1++) {
+        output2 += createTable(factor1);
+        }
+        document.getElementById("method2").innerHTML = output2;   
+        
+     // Third Strategy
+
+    function createTableWithLimit(number, delimiter) {
+      let result = `<strong>${number} Times Table (up to ${delimiter}):</strong><br>`;
+      for (let i = 1; i <= delimiter; i++) {
+        result += `${number} x ${i} = ${number * i}<br>`;
+      }
+      result += "<br>";
+      return result;
+    }
+
+    function allTables(delimiter) {
+      let result = "";
+      for (let factor = 1; factor <= 12; factor++) {
+        result += createTableWithLimit(factor, delimiter);
+      }
+      return result;
+    }
+
+    document.getElementById("method3").innerHTML = allTables(10); 
+    
+        // Task 7
+    //  Hoisting in JavaScript
+    //  a) Function: In this case, Hoisting mean calling a function before it define in a code 
+    // Ex: citClass();
+    //  function citClass() {console.log("Javascrip")}
+
+    // Variable: Variable declared with var are hoisted
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let number1 = prompt("Please enter a number: ");
+        number1 = parseFloat(number1);
+
+        if (isNaN(number1)) {
+            alert("Invalid input for number!");
+        } else {
+            alert("Quantity: " + number1);
+
+            let number2 = prompt("Enter your percentage: ");
+            number2 = parseFloat(number2);
+
+            if (isNaN(number2)) {
+                alert("Invalid input for percentage!");
+            } else {
+                let result = (number1 * number2) / 100;
+                console.log("Quantity: " + number1);
+                console.log(number2 + "% of quantity " + number1 + " is " + result);
+            }
+        }        
+    </script>
+</body>
+</html>

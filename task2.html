@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let gradeNumber = prompt("Enter a grade between 0 to 100: ");
+        gradeNumber = parseInt(gradeNumber);
+
+        if (isNaN(gradeNumber) || gradeNumber < 0 || gradeNumber > 100) {
+            console.log("Invalid! Try a different number.");
+        } else if (gradeNumber >= 91) {
+            console.log("A");
+        } else if (gradeNumber >= 80) {
+            console.log("B");
+        } else if (gradeNumber >= 70) {
+            console.log("C");
+        } else if (gradeNumber >= 60) {
+            console.log("D");
+        } else {
+            console.log("F");
+        }
+
+      
+    </script>
+    
+</body>
+</html>
